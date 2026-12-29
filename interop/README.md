@@ -39,7 +39,7 @@ Open `http://localhost:8000`; interactive API documentation is at `/docs` and th
 2. Copy `.env.example` to `.env`. Replace both secrets with independent random URL-safe strings. For example, run `python -c "import secrets; print(secrets.token_urlsafe(48))"` twice. Never commit `.env`.
 3. Run `docker compose up -d --build` from the repository root. HAPI may take several minutes to initialise. During startup the queue retries destination failures.
 4. Create the first account interactively: `docker compose exec app python -m interop.manage admin`.
-5. Open `http://localhost:8000`. HAPI and Orthanc are accessible only to services on the Compose network; neither their HTTP services nor DICOM ports are published to the host.
+5. Open `http://localhost:8000`. HAPI and Orthanc are accessible only to services on the Compose network; neither their HTTP services nor DICOM ports are published to the host. A one-shot BusyBox service sets the HAPI data-volume owner to the image's non-root UID before HAPI starts.
 6. Stop with `docker compose stop`. Named volumes retain synthetic state. Do not delete volumes unless you intend to reset the lab.
 
 HAPI is pinned to a named version; Orthanc uses its maintained `latest` tag. After a successful pull, pin Orthanc to the tested image digest for repeatable releases. Containers here are a local demonstration, not a production deployment configuration.

@@ -16,12 +16,20 @@ services:
     restart: unless-stopped
   hapi:
     image: hapiproject/hapi:v7.6.0
+    depends_on:
+      fhir-volume-init:
+        condition: service_completed_successfully
     environment:
       hapi.fhir.fhir_version: R4
       hapi.fhir.allow_external_references: "false"
       spring.datasource.url: jdbc:h2:file:/data/hapi
     volumes: ["fhir-state:/data"]
     restart: unless-stopped
+  fhir-volume-init:
+    image: busybox:1.36.1
+    user: "0:0"
+    command: ["sh", "-c", "chown 65532:65532 /data && chmod 700 /data"]
+    volumes: ["fhir-state:/data"]
   orthanc:
     image: orthancteam/orthanc:latest
     environment:
