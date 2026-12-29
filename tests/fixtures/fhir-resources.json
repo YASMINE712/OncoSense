@@ -1,0 +1,171 @@
+[
+  {
+    "resourceType": "Patient",
+    "id": "syn-5fa1aa55a9c2129fd9d504d5576928f3",
+    "meta": {
+      "tag": [
+        {
+          "system": "urn:oncosense:data-class",
+          "code": "synthetic"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "urn:oncosense:synthetic:mrn",
+        "value": "SYN-1001"
+      }
+    ],
+    "name": [
+      {
+        "family": "Synthetic",
+        "given": [
+          "Demo"
+        ]
+      }
+    ],
+    "birthDate": "1980-01-01",
+    "gender": "female"
+  },
+  {
+    "resourceType": "Practitioner",
+    "id": "syn-0467888afbff1a41e6b8d730bef4cb77",
+    "meta": {
+      "tag": [
+        {
+          "system": "urn:oncosense:data-class",
+          "code": "synthetic"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "urn:oncosense:synthetic:practitioner",
+        "value": "SYN-DOC1"
+      }
+    ]
+  },
+  {
+    "resourceType": "Encounter",
+    "id": "syn-70703361a212a0dca8f64e434fbcaa6b",
+    "meta": {
+      "tag": [
+        {
+          "system": "urn:oncosense:data-class",
+          "code": "synthetic"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "urn:oncosense:synthetic:visit",
+        "value": "SYN-VISIT1"
+      }
+    ],
+    "status": "planned",
+    "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB"
+    },
+    "subject": {
+      "reference": "Patient/syn-5fa1aa55a9c2129fd9d504d5576928f3"
+    },
+    "participant": [
+      {
+        "individual": {
+          "reference": "Practitioner/syn-0467888afbff1a41e6b8d730bef4cb77"
+        }
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "syn-observation",
+    "status": "final",
+    "code": {
+      "text": "Synthetic workflow marker; no AI measurement"
+    },
+    "subject": {
+      "reference": "Patient/syn-5fa1aa55a9c2129fd9d504d5576928f3"
+    },
+    "valueString": "Demo only",
+    "meta": {
+      "tag": [
+        {
+          "system": "urn:oncosense:data-class",
+          "code": "synthetic"
+        }
+      ]
+    }
+  },
+  {
+    "resourceType": "ServiceRequest",
+    "id": "syn-order",
+    "status": "draft",
+    "intent": "proposal",
+    "subject": {
+      "reference": "Patient/syn-5fa1aa55a9c2129fd9d504d5576928f3"
+    },
+    "code": {
+      "text": "Synthetic imaging workflow request"
+    },
+    "meta": {
+      "tag": [
+        {
+          "system": "urn:oncosense:data-class",
+          "code": "synthetic"
+        }
+      ]
+    }
+  },
+  {
+    "resourceType": "ImagingStudy",
+    "id": "syn-study",
+    "status": "registered",
+    "subject": {
+      "reference": "Patient/syn-5fa1aa55a9c2129fd9d504d5576928f3"
+    },
+    "meta": {
+      "tag": [
+        {
+          "system": "urn:oncosense:data-class",
+          "code": "synthetic"
+        }
+      ]
+    }
+  },
+  {
+    "resourceType": "DiagnosticReport",
+    "id": "syn-report",
+    "status": "preliminary",
+    "code": {
+      "text": "Synthetic workflow report; not a diagnosis"
+    },
+    "subject": {
+      "reference": "Patient/syn-5fa1aa55a9c2129fd9d504d5576928f3"
+    },
+    "result": [
+      {
+        "reference": "Observation/syn-observation"
+      }
+    ],
+    "imagingStudy": [
+      {
+        "reference": "ImagingStudy/syn-study"
+      }
+    ],
+    "basedOn": [
+      {
+        "reference": "ServiceRequest/syn-order"
+      }
+    ],
+    "meta": {
+      "tag": [
+        {
+          "system": "urn:oncosense:data-class",
+          "code": "synthetic"
+        }
+      ]
+    }
+  }
+]
