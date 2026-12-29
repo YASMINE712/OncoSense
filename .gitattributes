@@ -1,0 +1,2 @@
+# HL7 fixtures intentionally use HL7-standard CR segment terminators.
+*.hl7 -text -diff

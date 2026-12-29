@@ -16,7 +16,7 @@
 let token='';let timer;let previewUrl;
 const $=id=>document.getElementById(id);const pretty=value=>JSON.stringify(value,null,2);
 function notice(text,error=false){$('notice').textContent=text;$('notice').className=error?'error':''}
-async function api(path,options={}){const response=await fetch('/api'+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,...options.headers}});if(!response.ok){let detail;try{detail=(await response.json()).detail}catch{}throw Error(typeof detail==='string'?detail:'Request rejected ('+response.status+')')}return response.json()}
+async function api(path,options={}){const response=await fetch('/api'+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,...options.headers}});if(!response.ok){let detail;try{const payload=await response.json();detail=payload.detail;if(payload.ack)$('ack').textContent=payload.ack}catch{}throw Error(typeof detail==='string'?detail:'Request rejected ('+response.status+')')}return response.json()}
 function action(id,fn){$(id).addEventListener('click',async()=>{try{$(id).disabled=true;await fn()}catch(e){notice(e.message,true)}finally{$(id).disabled=false}})}
 function logout(){token='';clearInterval(timer);$('workspace').classList.add('hidden');$('session').textContent='No active session.';for(const id of ['parsed','fhir','patients','history','ack','imaging','hl7','resourceJson']){if($(id).tagName==='TEXTAREA')$(id).value='';else $(id).textContent=''}$('messages').replaceChildren();$('studyList').replaceChildren();$('image').removeAttribute('src');if(previewUrl)URL.revokeObjectURL(previewUrl);notice('Signed out.')}
 $('logout').onclick=logout;

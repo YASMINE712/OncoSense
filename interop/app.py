@@ -164,6 +164,8 @@ def create_app(settings=None, fhir=None, pacs=None, worker=True):
     def receive(body: HL7Input, user=Depends(write)):
         try:
             message, duplicate = engine.receive(body.message, user['username'])
+            if duplicate:
+                store.audit(user['username'], 'hl7.duplicate', message['id'])
             return {'id': message['id'], 'status': message['status'], 'duplicate': duplicate,
                     'ack': ack(body.message, 'AA'), 'ack_meaning': 'Durably accepted; FHIR delivery is asynchronous'}
         except (MessageError, Conflict) as exc:
