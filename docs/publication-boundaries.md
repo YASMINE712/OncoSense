@@ -1,6 +1,6 @@
 # Publication boundaries
 
-This repository is a documentation-only portfolio showcase. It describes technical work completed in a restricted internship context while protecting the project material.
+This repository combines a public portfolio of restricted internship work with a separate, newly written synthetic interoperability laboratory. The internship source and assets remain restricted. The `interop/` module is public demo code written independently of those private assets.
 
 ## Included
 
@@ -8,11 +8,12 @@ This repository is a documentation-only portfolio showcase. It describes technic
 - A single curated, non-identifying learning-curve screenshot
 - General descriptions of methods, tools, and engineering decisions
 - Clear limits on what the artifact demonstrates
+- Public interoperability source, container configuration, synthetic HL7/FHIR fixtures and tests
 
 ## Excluded
 
-- Source code, notebooks, configurations, and internal reports
-- Medical images, labels, annotations, metadata, or source datasets
+- Private internship source code, notebooks, configurations, and internal reports
+- Real medical images, labels, annotations, metadata, or source datasets
 - Model weights, optimizer states, logs, and raw predictions
 - Proprietary documents, credentials, machine paths, and private infrastructure details
 

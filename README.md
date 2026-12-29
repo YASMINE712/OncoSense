@@ -1,5 +1,9 @@
 # OncoSense: Breast-Cancer Computer-Vision Showcase
 
+## New: synthetic hospital interoperability laboratory
+
+The repository now includes an additive [runnable interoperability module](interop/README.md): authenticated HL7 ADT ingestion, FHIR R4 mapping and resource APIs, a durable integration queue, Orthanc PACS adapters, a responsive UI, synthetic fixtures and tests. Start with `docker compose up -d --build` after configuring the secrets described in the installation guide. Private AI training code and weights remain separate; no real hospital deployment or clinical integration is claimed.
+
 > Public-safe portfolio of an internship exploration using mammography images for binary benign-versus-malignant experiments. The original implementation, images, annotations, model weights, and clinical records remain private.
 
 ## Why this project matters

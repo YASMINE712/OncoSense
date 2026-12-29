@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: interop/Dockerfile
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      INTEROP_SECRET: ${INTEROP_SECRET:?Set INTEROP_SECRET in .env}
+      INTEROP_DATABASE: /state/interop.sqlite3
+      FHIR_URL: http://hapi:8080/fhir
+      ORTHANC_URL: http://orthanc:8042
+      ORTHANC_USER: oncosense
+      ORTHANC_PASSWORD: ${ORTHANC_PASSWORD:?Set ORTHANC_PASSWORD in .env}
+    volumes: ["app-state:/state"]
+    depends_on: [hapi, orthanc]
+    restart: unless-stopped
+  hapi:
+    image: hapiproject/hapi:v7.6.0
+    environment:
+      hapi.fhir.fhir_version: R4
+      hapi.fhir.allow_external_references: "false"
+      spring.datasource.url: jdbc:h2:file:/data/hapi
+    volumes: ["fhir-state:/data"]
+    restart: unless-stopped
+  orthanc:
+    image: orthancteam/orthanc:latest
+    environment:
+      ORTHANC__NAME: OncoSense-Synthetic
+      ORTHANC__AUTHENTICATION_ENABLED: "true"
+      ORTHANC__REGISTERED_USERS: '{"oncosense":"${ORTHANC_PASSWORD:?Set ORTHANC_PASSWORD}"}'
+      ORTHANC__REMOTE_ACCESS_ALLOWED: "true"
+    volumes: ["pacs-state:/var/lib/orthanc/db"]
+    restart: unless-stopped
+volumes:
+  app-state:
+  fhir-state:
+  pacs-state:
